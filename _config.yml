@@ -65,3 +65,7 @@ exclude:
   - vendor
   - .github
   - ___TEMP
+  - index.md
+  - _data
+  - _apps/_TEMPLATE.md
+  - _privacy/_TEMPLATE.md
