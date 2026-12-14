@@ -1,14 +1,14 @@
 title: "Aliwan Dev"
-domain_label: "zholab.xyz"
+domain_label: "aliwan-dev.github.io"
 tagline: "Simple, fast, and privacy-focused Android mobile apps."
 description: "Crafting lightweight, privacy-focused Android apps and casual games with zero forced ads or bloat. Built offline-first."
-url: "https://zholab.xyz"
+url: "https://aliwan-dev.github.io"
 baseurl: ""
 
 author:
   name: "Aliwan Dev"
   location: "Indonesia"
-  email: "support@zholab.xyz"
+  email: "aliwan.dev@gmail.com"
   play_store: "https://play.google.com/store/apps/dev?id=6957545511828590812"
   github: "https://github.com/aliwan-dev"
   youtube: "https://youtube.com/@aliwandev"

@@ -1,7 +1,7 @@
 # Application Design Document — Aliwan Dev (`zholab.xyz`)
 
 ## 1. High Concept & Core Pillars
-- **Overview**: Static indie Android developer portfolio, per-app product pages, Google Play compliant per-app Privacy Policy URLs, and engineering devlog hosted on GitHub Pages under `zholab.xyz`.
+- **Overview**: Static indie Android developer portfolio, per-app product pages, Google Play compliant per-app Privacy Policy URLs, and engineering devlog hosted on GitHub Pages with canonical URL `https://aliwan-dev.github.io` (currently redirected via `CNAME` to `zholab.xyz`).
 - **Target Audience**: Android users discovering Aliwan Dev apps, Google Play reviewers verifying privacy policies and `app-ads.txt`, and developers reading engineering devlogs.
 - **Tech Stack**: Jekyll 4.3 (Ruby 3.3 via GitHub Actions), Liquid templates (zero custom plugins), vanilla HTML/CSS/JS, GitHub Pages.
 - **Core Pillars**:
