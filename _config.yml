@@ -61,6 +61,8 @@ exclude:
   - Gemfile.lock
   - README.md
   - _scaffolds
+  - _drafts
+  - scripts
   - DOCS
   - vendor
   - .github

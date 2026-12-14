@@ -12,6 +12,7 @@ All notable changes to the **Aliwan Dev (`zholab.xyz`)** Jekyll portfolio websit
 - **XML Sitemap & Atom Feed**: Added zero-plugin Liquid-generated `sitemap.xml` (covering homepage, devlog, privacy index, `_apps`, `_privacy`, and `_posts`) and `feed.xml` (Atom 1.0 devlog feed) with auto-discovery `<link rel="alternate">` in `_includes/head.html`.
 - **Dynamic `robots.txt`**: Added `Sitemap:` directive pointing to `{{ '/sitemap.xml' | absolute_url }}`.
 - **Git & CI/CD Setup**: Initialized Git repository on `main`, added `.gitignore` for Jekyll/Bundler/OS artifacts, and added `.github/workflows/jekyll.yml` to build with Jekyll 4.3 (Ruby 3.3) and deploy to GitHub Pages.
+- **Local Devlog Draft Queue & Approval-Gated Auto-Publisher**: Added `_scaffolds/devlog-draft-template.md`, `scripts/publish-approved-drafts.ps1` (supports `-ListOnly`, `-Approve`, `-Reject`, `-DryRun`, `-NoPush`, UTF-8 no-BOM front-matter stripping, and targeted `_posts/` git commit & push), and `scripts/watch-drafts.ps1` (local `FileSystemWatcher` for auto-publishing saved drafts marked `publish_status: "approved"`). Excluded `_drafts/` (gitignored, local-only) and `scripts/` from Jekyll builds in `_config.yml`.
 
 ### Changed
 - **Removed "In Active Development & Labs" Section (`index.html`, `_layouts/default.html`)**: Removed the `#labs` section, "Labs / Beta" filter link, header/footer Labs links, and replaced the "In Development" stat counter with "Zero Forced Ads".

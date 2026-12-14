@@ -23,6 +23,7 @@
 - **SEO & Syndication**: `_includes/head.html`, `sitemap.xml`, `feed.xml`, `robots.txt`, `assets/images/favicon.svg`.
 - **Client-Side Interactivity**: `assets/js/main.js` (catalog filtering with `history.replaceState` URL sync, devlog per-app filtering, mobile navigation drawer).
 - **CI/CD**: `.github/workflows/jekyll.yml` builds with `bundle exec jekyll build` and deploys via official GitHub Pages Actions.
+- **Devlog Draft & Approval Pipeline**: Local-only `_drafts/` queue (gitignored and excluded from Jekyll builds) populated by `auto-project-docs` with `publish_status: "draft"`. Approved drafts are filtered, stripped of internal control fields, moved to `_posts/`, committed selectively, and pushed via `scripts/publish-approved-drafts.ps1` (invoked by `devlog-gh-publisher` skill or automatically on save by `scripts/watch-drafts.ps1`).
 
 ## 4. Project Directory Map
 ```text

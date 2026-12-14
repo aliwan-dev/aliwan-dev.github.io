@@ -8,8 +8,9 @@ _site/
 vendor/
 .bundle/
 
-# Temporary staging folders
+# Temporary staging folders & local devlog drafts (never pushed until approved)
 ___TEMP/
+_drafts/
 
 # OS & editor files
 .DS_Store
