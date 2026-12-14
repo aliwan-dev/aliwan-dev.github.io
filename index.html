@@ -1,0 +1,217 @@
+---
+layout: default
+title: "Indie Android Apps & Games"
+---
+
+{% assign all_apps = site.apps | sort: "order" %}
+{% assign released_apps = all_apps | where: "status", "released" %}
+{% assign lab_apps = all_apps | where_exp: "item", "item.status != 'released'" %}
+{% assign featured_app = released_apps | where: "featured", true | first %}
+{% assign catalog_apps = released_apps | where_exp: "item", "item.featured != true" %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow">
+      <span class="status-dot"></span>
+      INDIE MOBILE DEVELOPER &middot; {{ site.author.location | upcase }}
+    </div>
+    <h1>Simple, Fast, and Reliable Mobile Experiences.</h1>
+    <p class="hero-sub">{{ site.description }}</p>
+    <div class="hero-actions">
+      <a href="#apps" class="btn btn-primary">Explore Our Apps &darr;</a>
+      <a href="{{ site.author.play_store }}" target="_blank" rel="noopener" class="btn btn-outline">Play Store Developer Page &#8599;</a>
+    </div>
+    <ul class="trust-pills">
+      <li>&#10003; Offline-First</li>
+      <li>&#10003; Privacy-First</li>
+      <li>&#10003; Lightweight (~10&ndash;15 MB)</li>
+      <li>&#10003; No Tracking</li>
+    </ul>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="section-tight">
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value">{{ released_apps.size }}+</div>
+        <div class="stat-label">Apps Published</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">{{ lab_apps.size }}</div>
+        <div class="stat-label">In Development</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Offline Support</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">Privacy-First</div>
+        <div class="stat-label">Architecture</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED RELEASE -->
+{% if featured_app %}
+{% assign feat_p_slug = featured_app.privacy_slug | default: featured_app.slug %}
+<section class="section">
+  <div class="container">
+    <article class="featured-card">
+      <div class="featured-content">
+        <span class="badge badge-emerald">&#9733; FEATURED RELEASE</span>
+        <div class="app-header">
+          <div class="app-icon app-icon-lg">
+            {% if featured_app.icon and featured_app.icon != "" %}
+              <img src="{{ featured_app.icon | relative_url }}" alt="{{ featured_app.title }} icon">
+            {% else %}
+              <span>{{ featured_app.icon_fallback }}</span>
+            {% endif %}
+          </div>
+          <div>
+            <h2 class="featured-title"><a href="{{ featured_app.url | relative_url }}" class="card-title-link">{{ featured_app.title }}</a></h2>
+            <p class="app-meta">{{ featured_app.genre }} &middot; v{{ featured_app.version }} &middot; {{ featured_app.apk_size }}</p>
+          </div>
+        </div>
+        <p class="featured-desc">{{ featured_app.short_tagline }}</p>
+        <ul class="feature-list">
+          {% for item in featured_app.highlights %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        <div class="card-actions">
+          <a href="{{ featured_app.play_url }}" target="_blank" rel="noopener" class="btn btn-primary">Download on Play Store &rarr;</a>
+          <a href="{{ featured_app.url | relative_url }}" class="btn btn-outline">View Details</a>
+          <a href="{{ '/privacy/' | append: feat_p_slug | append: '/' | relative_url }}" class="text-link">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="featured-visual">
+        <a href="{{ featured_app.url | relative_url }}" class="phone-frame phone-frame-lg" aria-label="View {{ featured_app.title }}">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            {% if featured_app.cover_screenshot and featured_app.cover_screenshot != "" %}
+              <img src="{{ featured_app.cover_screenshot | relative_url }}" alt="{{ featured_app.title }} screenshot">
+            {% else %}
+              <div class="screen-placeholder">
+                <div class="placeholder-board"></div>
+                <span>{{ featured_app.title }}</span>
+                <small>9:16 Screenshot Slot</small>
+              </div>
+            {% endif %}
+          </div>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+{% endif %}
+
+<!-- CATALOG SECTION -->
+<section class="section" id="apps">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Apps &amp; Games</h2>
+      <p>Practical tools and engaging casual games for everyday play.</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter applications">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Apps</button>
+      <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
+      <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">Tools</button>
+      <a href="#labs" class="filter-btn filter-link">Labs / Beta</a>
+    </div>
+
+    <div class="app-grid" id="appGrid">
+      {% for app in catalog_apps %}
+        {% include app-card.html app=app %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- IN ACTIVE DEVELOPMENT & LABS -->
+<section class="section" id="labs">
+  <div class="container">
+    <div class="section-head">
+      <h2>In Active Development &amp; Labs</h2>
+    </div>
+
+    <div class="labs-grid">
+      {% for lab in lab_apps %}
+      <article class="lab-card">
+        <div class="lab-top">
+          <h3><a href="{{ lab.url | relative_url }}" class="card-title-link">{{ lab.title }}</a></h3>
+          <span class="badge badge-{{ lab.status_color | default: 'blue' }}">{{ lab.status_label }}</span>
+        </div>
+        <p>{{ lab.short_tagline }}</p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="pillars-grid">
+      {% for pillar in site.pillars %}
+      <div class="pillar-card">
+        <h3>{{ pillar.title }}</h3>
+        <p>{{ pillar.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- LATEST DEVLOGS -->
+{% if site.posts.size > 0 %}
+<section class="section" id="devlog">
+  <div class="container">
+    <div class="lab-top" style="margin-bottom: 20px;">
+      <div class="section-head" style="margin: 0;">
+        <h2>Latest from the Devlog</h2>
+        <p>Engineering notes, physics tuning, and bug stories from active builds.</p>
+      </div>
+      <a href="{{ '/devlog/' | relative_url }}" class="btn btn-outline btn-sm">All Devlogs &rarr;</a>
+    </div>
+
+    <div class="devlog-grid">
+      {% for post in site.posts limit: 2 %}
+        {% assign app = site.apps | where: "slug", post.app_slug | first %}
+        <article class="devlog-card">
+          <div class="post-meta-row">
+            <span class="badge badge-emerald">{{ post.post_type_label | default: "Devlog" }}</span>
+            {% if app %}
+              <span class="badge badge-blue">{{ app.title }}</span>
+            {% endif %}
+            <time class="app-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+          </div>
+          <h3><a href="{{ post.url | relative_url }}" class="card-title-link">{{ post.title }}</a></h3>
+          <p>{{ post.summary }}</p>
+          <div class="devlog-card-foot">
+            <a href="{{ post.url | relative_url }}" class="text-link">Read Article &rarr;</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-block">
+      <h2>About {{ site.title }}</h2>
+      <p class="about-kicker">About the Developer</p>
+      <p class="about-copy">
+        {{ site.title }} is an independent Android developer based in {{ site.author.location }}, building clean, practical utilities and engaging casual games with a focus on lightweight performance, offline reliability, and respect for user privacy.
+      </p>
+      <ul class="tech-list">
+        {% for tech in site.tech_stack %}
+        <li>{{ tech }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

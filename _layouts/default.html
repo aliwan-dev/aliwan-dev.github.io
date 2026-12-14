@@ -1,17 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  {% include head.html %}
-</head>
+{% include head.html %}
 <body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ '/' | relative_url }}" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L21 19H15.5L12 12.5L8.5 19H3L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>{{ site.title }}</strong>
+          <small>{{ site.domain_label }}</small>
+        </span>
+      </a>
 
-  {% include header.html %}
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
 
-  <main class="main-content" id="main" tabindex="-1">
+      <nav class="site-nav" id="siteNav">
+        <div class="nav-links">
+          <a href="{{ '/#apps' | relative_url }}" data-nav-filter="all">Apps &amp; Games</a>
+          <a href="{{ '/?filter=tools#apps' | relative_url }}" data-nav-filter="tools">Tools</a>
+          <a href="{{ '/#labs' | relative_url }}">In Labs</a>
+          <a href="{{ '/devlog/' | relative_url }}">Devlog</a>
+          <a href="{{ '/#about' | relative_url }}">About</a>
+          <a href="{{ '/#contact' | relative_url }}">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <a href="{{ site.author.github }}" target="_blank" rel="noopener" class="nav-ext">GitHub &#8599;</a>
+          <a href="{{ site.author.play_store }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Google Play Store &#8599;</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
     {{ content }}
   </main>
 
-  {% include footer.html %}
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="{{ '/' | relative_url }}" class="brand">
+            <span class="brand-logo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L21 19H15.5L12 12.5L8.5 19H3L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong>{{ site.title }}</strong>
+              <small>{{ site.domain_label }}</small>
+            </span>
+          </a>
+          <p class="footer-desc">{{ site.tagline }}</p>
+        </div>
 
+        <div class="footer-col">
+          <h4>Directory</h4>
+          <ul>
+            <li><a href="{{ '/#apps' | relative_url }}" data-nav-filter="all">All Apps</a></li>
+            <li><a href="{{ '/?filter=games#apps' | relative_url }}" data-nav-filter="games">Games</a></li>
+            <li><a href="{{ '/?filter=tools#apps' | relative_url }}" data-nav-filter="tools">Tools</a></li>
+            <li><a href="{{ '/#labs' | relative_url }}">Labs &amp; Prototypes</a></li>
+            <li><a href="{{ '/devlog/' | relative_url }}">Devlog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="mailto:{{ site.author.email }}">Contact Support</a></li>
+            <li><a href="{{ '/privacy/' | relative_url }}">Privacy Policies</a></li>
+            <li><a href="mailto:{{ site.author.email }}?subject=Bug%20Report">Report a Bug</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="{{ site.author.play_store }}" target="_blank" rel="noopener">Google Play Developer</a></li>
+            <li><a href="{{ site.author.github }}" target="_blank" rel="noopener">GitHub Profile</a></li>
+            <li><a href="{{ site.author.youtube }}" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. Handcrafted in {{ site.author.location }}. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </body>
 </html>
