@@ -1,0 +1,54 @@
+---
+layout: default
+title: "Devlog & Engineering Notes"
+permalink: /devlog/
+---
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">DEV JOURNEY &amp; BEHIND THE SCENES</div>
+      <h1 class="detail-title">Devlog &amp; Engineering Notes</h1>
+      <p>Technical deep-dives, physics tuning, bug stories, and release updates across our Android apps and games.</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter devlogs by app">
+      <button type="button" class="filter-btn active" data-devlog-filter="all" aria-pressed="true">All Posts</button>
+      {% assign all_apps = site.apps | sort: "order" %}
+      {% for app in all_apps %}
+        {% assign count = site.posts | where: "app_slug", app.slug | size %}
+        {% if count > 0 %}
+          <button type="button" class="filter-btn" data-devlog-filter="{{ app.slug }}" aria-pressed="false">
+            {{ app.title }} ({{ count }})
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="devlog-grid" id="devlogGrid">
+      {% for post in site.posts %}
+        {% assign app = site.apps | where: "slug", post.app_slug | first %}
+        <article class="devlog-card" data-app="{{ post.app_slug | default: 'general' }}">
+          <div class="post-meta-row">
+            <span class="badge badge-emerald">{{ post.post_type_label | default: "Devlog" }}</span>
+            {% if app %}
+              <span class="badge badge-blue">{{ app.title }}</span>
+            {% endif %}
+            <time class="app-meta" datetime="{{ post.date | date_to_xmlschema }}">
+              {{ post.date | date: "%b %d, %Y" }}
+            </time>
+          </div>
+
+          <h3>
+            <a href="{{ post.url | relative_url }}" class="card-title-link">{{ post.title }}</a>
+          </h3>
+          <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 150 }}</p>
+
+          <div class="devlog-card-foot">
+            <a href="{{ post.url | relative_url }}" class="text-link">Read Devlog &rarr;</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

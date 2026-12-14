@@ -1,0 +1,107 @@
+---
+layout: default
+---
+
+{% assign app = site.apps | where: "slug", page.app_slug | first %}
+{% assign same_app_posts = site.posts | where: "app_slug", page.app_slug %}
+
+<article class="section">
+  <div class="container prose-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <span>/</span>
+      <a href="{{ '/devlog/' | relative_url }}">Devlog</a>
+      {% if app %}
+        <span>/</span>
+        <a href="{{ app.url | relative_url }}">{{ app.title }}</a>
+      {% endif %}
+    </nav>
+
+    <header class="post-header">
+      <div class="post-meta-row">
+        <span class="badge badge-emerald">{{ page.post_type_label | default: "Devlog" }}</span>
+        {% if page.build_tag and page.build_tag != "" %}
+          <span class="badge badge-blue">{{ page.build_tag }}</span>
+        {% endif %}
+        <time datetime="{{ page.date | date_to_xmlschema }}" class="app-meta">
+          {{ page.date | date: "%b %d, %Y" }}
+        </time>
+      </div>
+
+      <h1 class="detail-title">{{ page.title }}</h1>
+
+      {% if page.summary %}
+        <p class="featured-desc">{{ page.summary }}</p>
+      {% endif %}
+
+      {% if page.tags and page.tags.size > 0 %}
+        <ul class="tech-list" style="margin-top: 14px;">
+          {% for tag in page.tags %}
+            <li>#{{ tag }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </header>
+
+    {% if page.cover_image and page.cover_image != "" %}
+      <figure class="post-cover">
+        <img src="{{ page.cover_image | relative_url }}" alt="{{ page.title }}">
+      </figure>
+    {% endif %}
+
+    {% if page.why_it_matters and page.why_it_matters != "" %}
+      <aside class="callout-box">
+        <strong>Why It Matters</strong>
+        <p>{{ page.why_it_matters }}</p>
+      </aside>
+    {% endif %}
+
+    <div class="post-body">
+      {{ content }}
+    </div>
+
+    {% if app %}
+      <aside class="post-app-box">
+        <div class="app-header">
+          <div class="app-icon">
+            {% if app.icon and app.icon != "" %}
+              <img src="{{ app.icon | relative_url }}" alt="{{ app.title }} icon">
+            {% else %}
+              <span>{{ app.icon_fallback }}</span>
+            {% endif %}
+          </div>
+          <div>
+            <p class="about-kicker" style="margin: 0 0 2px;">Featured in this Devlog</p>
+            <h3 style="margin: 0;">{{ app.title }}</h3>
+            <p class="app-meta">{{ app.genre }} &middot; v{{ app.version }} &middot; {{ app.apk_size }}</p>
+          </div>
+        </div>
+        <div class="card-actions" style="margin-top: 16px;">
+          {% if app.play_url and app.play_url != "" %}
+            <a href="{{ app.play_url }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download on Play Store &rarr;</a>
+          {% endif %}
+          <a href="{{ app.url | relative_url }}" class="btn btn-outline btn-sm">App Details</a>
+        </div>
+      </aside>
+    {% endif %}
+
+    {% if same_app_posts.size > 1 %}
+      <div class="related-devlogs">
+        <h3>More Devlogs for {{ app.title | default: page.app_slug }}</h3>
+        <div class="devlog-list">
+          {% for item in same_app_posts limit: 5 %}
+            {% if item.url != page.url %}
+              <a href="{{ item.url | relative_url }}" class="devlog-row">
+                <div>
+                  <strong>{{ item.title }}</strong>
+                  <p class="app-meta">{{ item.summary }}</p>
+                </div>
+                <span class="app-meta">{{ item.date | date: "%Y-%m-%d" }}</span>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</article>

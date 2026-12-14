@@ -1,0 +1,61 @@
+title: "Aliwan Dev"
+domain_label: "zholab.xyz"
+tagline: "Simple, fast, and privacy-focused Android mobile apps."
+description: "Crafting lightweight, privacy-focused Android apps and casual games with zero forced ads or bloat. Built offline-first."
+url: "https://zholab.xyz"
+baseurl: ""
+
+author:
+  name: "Aliwan Dev"
+  location: "Indonesia"
+  email: "support@zholab.xyz"
+  play_store: "https://play.google.com/store/apps/dev?id=YOUR_DEV_ID"
+  github: "https://github.com/aliwan-dev"
+  youtube: "https://youtube.com/@aliwandev"
+
+tech_stack:
+  - "Flutter"
+  - "Flame Engine"
+  - "Godot 4.7"
+  - "HTML5"
+  - "Jekyll"
+  - "GitHub"
+
+pillars:
+  - title: "100% Privacy-First"
+    description: "No invasive tracking, no forced account sign-up, and local-first data storage."
+  - title: "Offline-First Design"
+    description: "Built to run smoothly anywhere without requiring an active internet connection."
+  - title: "Fast & Lightweight"
+    description: "Minimal APK download sizes, zero unnecessary bloat, and instant launch times."
+
+collections:
+  apps:
+    output: true
+    permalink: /apps/:name/
+  privacy:
+    output: true
+    permalink: /privacy/:name/
+
+permalink: /devlog/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      post_type: "engineering"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - _scaffolds
+  - DOCS
+  - vendor
+  - .github

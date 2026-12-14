@@ -1,0 +1,49 @@
+{% assign app = include.app %}
+{% assign card_p_slug = app.privacy_slug | default: app.slug %}
+<article class="app-card" data-category="{{ app.category }}">
+  <div class="app-card-info">
+    <div class="app-header">
+      <div class="app-icon">
+        {% if app.icon and app.icon != "" %}
+          <img src="{{ app.icon | relative_url }}" alt="{{ app.title }} icon" loading="lazy">
+        {% else %}
+          <span>{{ app.icon_fallback }}</span>
+        {% endif %}
+      </div>
+      <div>
+        <h3><a href="{{ app.url | relative_url }}" class="card-title-link">{{ app.title }}</a></h3>
+        <p class="app-meta">{{ app.genre }} | v{{ app.version }} &middot; {{ app.apk_size }}</p>
+      </div>
+    </div>
+
+    <ul class="feature-list">
+      {% for point in app.highlights %}
+      <li>{{ point }}</li>
+      {% endfor %}
+    </ul>
+
+    <div class="card-actions">
+      {% if app.play_url and app.play_url != "" %}
+        <a href="{{ app.play_url }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Get on Google Play &rarr;</a>
+      {% endif %}
+      <a href="{{ app.url | relative_url }}" class="text-link">Details</a>
+      <a href="{{ '/privacy/' | append: card_p_slug | append: '/' | relative_url }}" class="text-link">Privacy</a>
+    </div>
+  </div>
+
+  <div class="app-card-preview">
+    <a href="{{ app.url | relative_url }}" class="phone-frame phone-frame-sm" aria-label="View {{ app.title }} details">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        {% if app.cover_screenshot and app.cover_screenshot != "" %}
+          <img src="{{ app.cover_screenshot | relative_url }}" alt="{{ app.title }} preview" loading="lazy">
+        {% else %}
+          <div class="screen-placeholder">
+            <span>{{ app.icon_fallback }}</span>
+            <small>UI Preview</small>
+          </div>
+        {% endif %}
+      </div>
+    </a>
+  </div>
+</article>

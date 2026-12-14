@@ -1,0 +1,163 @@
+---
+layout: default
+---
+
+{% assign page_p_slug = page.privacy_slug | default: page.slug %}
+{% assign app_devlogs = site.posts | where: "app_slug", page.slug %}
+
+<section class="section">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <span>/</span>
+      <a href="{{ '/#apps' | relative_url }}">Apps</a>
+      <span>/</span>
+      <span>{{ page.title }}</span>
+    </nav>
+
+    <div class="detail-hero">
+      <div class="detail-main">
+        <div class="app-header">
+          <div class="app-icon app-icon-lg">
+            {% if page.icon and page.icon != "" %}
+              <img src="{{ page.icon | relative_url }}" alt="{{ page.title }} icon">
+            {% else %}
+              <span>{{ page.icon_fallback }}</span>
+            {% endif %}
+          </div>
+          <div>
+            <span class="badge badge-{{ page.status_color | default: 'emerald' }}">{{ page.status_label }}</span>
+            <h1 class="detail-title">{{ page.title }}</h1>
+            <p class="app-meta">{{ page.genre }} &middot; v{{ page.version }} &middot; {{ page.apk_size }}</p>
+          </div>
+        </div>
+
+        <p class="featured-desc">{{ page.short_tagline }}</p>
+
+        <div class="card-actions">
+          {% if page.play_url and page.play_url != "" %}
+            <a href="{{ page.play_url }}" target="_blank" rel="noopener" class="btn btn-primary">Download on Google Play &rarr;</a>
+          {% else %}
+            <span class="btn btn-outline">In Development — Coming Soon</span>
+          {% endif %}
+          <a href="{{ '/privacy/' | append: page_p_slug | append: '/' | relative_url }}" class="btn btn-outline">Privacy Policy</a>
+        </div>
+      </div>
+
+      <aside class="specs-card">
+        <h3>App Specifications</h3>
+        <dl class="specs-list">
+          <div><dt>Version</dt><dd>{{ page.version }}</dd></div>
+          <div><dt>Download Size</dt><dd>{{ page.apk_size }}</dd></div>
+          <div><dt>Requirement</dt><dd>{{ page.min_android }}</dd></div>
+          <div><dt>Offline Mode</dt><dd>{% if page.offline_support %}Yes (100% Offline){% else %}Internet Required{% endif %}</dd></div>
+          <div><dt>Orientation</dt><dd>{{ page.orientation }}</dd></div>
+          <div><dt>Monetization</dt><dd>{{ page.monetization }}</dd></div>
+          <div><dt>Last Updated</dt><dd>{{ page.last_updated }}</dd></div>
+          {% if page.package_id and page.package_id != "" %}
+          <div><dt>Package ID</dt><dd><code>{{ page.package_id }}</code></dd></div>
+          {% endif %}
+        </dl>
+      </aside>
+    </div>
+
+    {% if page.screenshots and page.screenshots.size > 0 %}
+    <div class="detail-section">
+      <h2>Screenshots</h2>
+      <div class="screenshot-grid">
+        {% for shot in page.screenshots %}
+        <figure class="shot-item">
+          <div class="phone-frame phone-frame-md">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              {% if shot.src and shot.src != "" %}
+                <img src="{{ shot.src | relative_url }}" alt="{{ shot.caption }}" loading="lazy">
+              {% else %}
+                <div class="screen-placeholder">
+                  <span>{{ shot.caption }}</span>
+                  <small>9:16 Slot</small>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+          <figcaption>{{ shot.caption }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="detail-grid">
+      <div class="detail-prose">
+        {{ content }}
+
+        {% if page.highlights and page.highlights.size > 0 %}
+        <h2>Key Features</h2>
+        <ul class="feature-list">
+          {% for item in page.highlights %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+
+      <div class="detail-side">
+        <div class="specs-card">
+          <h3>Permissions &amp; Privacy</h3>
+          <p class="app-meta" style="margin-bottom: 12px;">{{ page.data_collection }}</p>
+          {% if page.permissions and page.permissions.size > 0 %}
+          <ul class="perm-list">
+            {% for perm in page.permissions %}
+            <li>
+              <strong>{{ perm.name }}</strong>
+              <span>{{ perm.reason }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          <a href="{{ '/privacy/' | append: page_p_slug | append: '/' | relative_url }}" class="text-link">Read full privacy policy &rarr;</a>
+        </div>
+
+        {% if page.changelog and page.changelog.size > 0 %}
+        <div class="specs-card" style="margin-top: 20px;">
+          <h3>Changelog</h3>
+          {% for release in page.changelog %}
+          <div class="changelog-entry">
+            <div class="changelog-head">
+              <strong>v{{ release.version }}</strong>
+              <span>{{ release.date }}</span>
+            </div>
+            <ul class="feature-list">
+              {% for note in release.changes %}
+              <li>{{ note }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if app_devlogs.size > 0 %}
+    <div class="detail-section" style="margin-top: 40px;">
+      <div class="lab-top" style="margin-bottom: 16px;">
+        <h2 style="margin: 0;">Devlog &amp; Behind the Scenes</h2>
+        <a href="{{ '/devlog/' | relative_url }}" class="text-link">View All Devlogs &rarr;</a>
+      </div>
+      <div class="devlog-list">
+        {% for post in app_devlogs limit: 6 %}
+        <a href="{{ post.url | relative_url }}" class="devlog-row">
+          <div>
+            <span class="badge badge-emerald" style="margin-bottom: 6px;">{{ post.post_type_label | default: "Devlog" }}</span>
+            <strong>{{ post.title }}</strong>
+            <p class="app-meta">{{ post.summary }}</p>
+          </div>
+          <span class="app-meta">{{ post.date | date: "%b %d, %Y" }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
