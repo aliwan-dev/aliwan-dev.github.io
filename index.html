@@ -5,7 +5,6 @@ title: "Indie Android Apps & Games"
 
 {% assign all_apps = site.apps | sort: "order" %}
 {% assign released_apps = all_apps | where: "status", "released" %}
-{% assign lab_apps = all_apps | where_exp: "item", "item.status != 'released'" %}
 {% assign featured_app = released_apps | where: "featured", true | first %}
 {% assign catalog_apps = released_apps | where_exp: "item", "item.featured != true" %}
 
@@ -40,8 +39,8 @@ title: "Indie Android Apps & Games"
         <div class="stat-label">Apps Published</div>
       </div>
       <div class="stat-item">
-        <div class="stat-value">{{ lab_apps.size }}</div>
-        <div class="stat-label">In Development</div>
+        <div class="stat-value">Zero</div>
+        <div class="stat-label">Forced Ads</div>
       </div>
       <div class="stat-item">
         <div class="stat-value">100%</div>
@@ -122,42 +121,11 @@ title: "Indie Android Apps & Games"
       <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Apps</button>
       <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
       <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">Tools</button>
-      <a href="#labs" class="filter-btn filter-link">Labs / Beta</a>
     </div>
 
     <div class="app-grid" id="appGrid">
       {% for app in catalog_apps %}
         {% include app-card.html app=app %}
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- IN ACTIVE DEVELOPMENT & LABS -->
-<section class="section" id="labs">
-  <div class="container">
-    <div class="section-head">
-      <h2>In Active Development &amp; Labs</h2>
-    </div>
-
-    <div class="labs-grid">
-      {% for lab in lab_apps %}
-      <article class="lab-card">
-        <div class="lab-top">
-          <h3><a href="{{ lab.url | relative_url }}" class="card-title-link">{{ lab.title }}</a></h3>
-          <span class="badge badge-{{ lab.status_color | default: 'blue' }}">{{ lab.status_label }}</span>
-        </div>
-        <p>{{ lab.short_tagline }}</p>
-      </article>
-      {% endfor %}
-    </div>
-
-    <div class="pillars-grid">
-      {% for pillar in site.pillars %}
-      <div class="pillar-card">
-        <h3>{{ pillar.title }}</h3>
-        <p>{{ pillar.description }}</p>
-      </div>
       {% endfor %}
     </div>
   </div>
