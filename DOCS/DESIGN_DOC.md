@@ -42,6 +42,6 @@
 ```
 
 ## 5. Roadmap & Next Milestones
-- Replace placeholder IDs in `_config.yml` (`YOUR_DEV_ID`), `app-ads.txt` (`pub-0000000000000000`), and released `_apps/*.md` `play_url` entries.
-- Upload app icons (`128x128`) and screenshots (`360x640`) into `assets/images/apps/<slug>/`.
+- Optionally mirror Play Store icon and screenshot assets locally under `assets/images/apps/<slug>/` for offline/self-hosted resilience.
 - Push `main` branch to GitHub and set GitHub Pages build source to **GitHub Actions**.
+- Publish additional devlog articles for newer releases (`Bubble Shooter: Mosaic Pop`, `Brick Breaker Evolution`, `Arrow Run`).
