@@ -1,24 +1,34 @@
-# ============================================================
-# _config.yml — Konfigurasi Utama Jekyll
-# Ganti nilai di bawah dengan data Anda
-# ============================================================
-
 title: "Aliwan Dev"
-tagline: "Android App Developer"
-description: "Building Simple, Fast, and Reliable Mobile Experiences. Based in Indonesia, we create clean, practical, and privacy-focused mobile apps that simplify daily digital tasks."
-author: "Aliwan Dev"
-email: "aliwan.dev@gmail.com"
-
-baseurl: ""          # Leave empty for username.github.io
+domain_label: "aliwan-dev.github.io"
+tagline: "Simple, fast, and privacy-focused Android mobile apps."
+description: "Crafting lightweight, privacy-focused Android apps and casual games with zero forced ads or bloat. Built offline-first."
 url: "https://aliwan-dev.github.io"
+baseurl: ""
 
-# Social Links
-github_username: aliwan-dev
-playstore_developer: "https://play.google.com/store/apps/dev?id=6957545511828590812"
+author:
+  name: "Aliwan Dev"
+  location: "Indonesia"
+  email: "aliwan.dev@gmail.com"
+  play_store: "https://play.google.com/store/apps/dev?id=6957545511828590812"
+  github: "https://github.com/aliwan-dev"
+  youtube: "https://youtube.com/@aliwandev"
 
-# ============================================================
-# Collections
-# ============================================================
+tech_stack:
+  - "Flutter"
+  - "Flame Engine"
+  - "Godot 4.7"
+  - "HTML5"
+  - "Jekyll"
+  - "GitHub"
+
+pillars:
+  - title: "100% Privacy-First"
+    description: "No invasive tracking, no forced account sign-up, and local-first data storage."
+  - title: "Offline-First Design"
+    description: "Built to run smoothly anywhere without requiring an active internet connection."
+  - title: "Fast & Lightweight"
+    description: "Minimal APK download sizes, zero unnecessary bloat, and instant launch times."
+
 collections:
   apps:
     output: true
@@ -27,48 +37,35 @@ collections:
     output: true
     permalink: /privacy/:name/
 
-# ============================================================
-# Default Front Matter
-# ============================================================
+permalink: /devlog/:title/
+
 defaults:
   - scope:
       path: ""
-      type: "apps"
+      type: "posts"
     values:
-      layout: "app"
+      layout: "post"
+      post_type: "engineering"
   - scope:
       path: ""
       type: "privacy"
     values:
-      layout: "privacy"
-  - scope:
-      path: ""
-      type: "pages"
-    values:
-      layout: "default"
+      layout: "privacy-app"
 
-# ============================================================
-# Build Settings — GitHub Pages Compatible
-# ============================================================
 markdown: kramdown
-highlighter: rouge
-theme: null
-
 kramdown:
   input: GFM
-  syntax_highlighter: rouge
 
-# Plugin yang didukung GitHub Pages
-plugins:
-  - jekyll-feed
-  - jekyll-sitemap
-  - jekyll-seo-tag
-
-# Exclude dari build
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
-  - node_modules/
-  - vendor/
-  - .sass-cache/
+  - _scaffolds
+  - DOCS
+  - vendor
+  - .github
+  - ___TEMP
+  - index.md
+  - _data
+  - _apps/_TEMPLATE.md
+  - _privacy/_TEMPLATE.md

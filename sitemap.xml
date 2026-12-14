@@ -1,0 +1,48 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ '/' | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>{{ '/devlog/' | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>{{ '/privacy/' | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <priority>0.7</priority>
+  </url>
+  {% for app in site.apps %}
+  <url>
+    <loc>{{ app.url | absolute_url }}</loc>
+    {% if app.last_updated %}<lastmod>{{ app.last_updated }}</lastmod>{% endif %}
+    <priority>0.9</priority>
+  </url>
+  {% endfor %}
+  {% for item in site.privacy %}
+    {% assign target_slug = item.app_slug | default: item.slug %}
+    {% assign matched_app = site.apps | where: "privacy_slug", target_slug | first %}
+    {% unless matched_app %}
+      {% assign matched_app = site.apps | where: "slug", target_slug | first %}
+    {% endunless %}
+  <url>
+    <loc>{{ item.url | absolute_url }}</loc>
+    {% if matched_app.privacy_effective_date %}<lastmod>{{ matched_app.privacy_effective_date }}</lastmod>{% endif %}
+    <priority>0.5</priority>
+  </url>
+  {% endfor %}
+  {% for post in site.posts %}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
+    <priority>0.8</priority>
+  </url>
+  {% endfor %}
+</urlset>

@@ -1,18 +1,20 @@
-# Jekyll
+# Jekyll build outputs & caches
 _site/
+.sass-cache/
 .jekyll-cache/
 .jekyll-metadata
 
-# Ruby
+# Bundler / Ruby
 vendor/
 .bundle/
 
-# Assets
-.sass-cache/
+# Temporary staging folders
+___TEMP/
 
-# Local backup
-___backup/
-
-# OS files
+# OS & editor files
 .DS_Store
 Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
