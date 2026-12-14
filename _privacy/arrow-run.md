@@ -1,12 +1,7 @@
 ---
-# ============================================================
-# TEMPLATE Privacy Policy — Copy for every new app
-# Save as: _privacy/nama-app-anda.md
-# app_id MUST match the id in _data/apps.yml
-# Page URL automatically: /privacy/nama-app-anda/
-# Use this URL as Privacy Policy URL in Play Store
-# ============================================================
-app_id: arrow-run
+layout: privacy-app
+app_id: com.aliwan.arrowrun
+app_slug: arrow-run
 title: "Privacy Policy — Arrow Run"
 last_updated: "October 04, 2026"
 description: "Privacy policy for Arrow Run."

@@ -1,5 +1,7 @@
 ---
-app_id: qr-code-scanner
+layout: privacy-app
+app_id: com.aliwan.qrcodescanner
+app_slug: qr-code-scanner
 title: Privacy Policy - QR Code Scanner
 ---
 

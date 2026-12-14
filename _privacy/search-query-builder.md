@@ -1,12 +1,7 @@
 ---
-# ============================================================
-# TEMPLATE Privacy Policy — Advanced Search Builder
-# Save as: _privacy/search-query-builder.md
-# app_id matches id in _data/apps.yml
-# Generated URL: /privacy/search-query-builder/
-# Use this URL as the Privacy Policy URL in Chrome Web Store / Play Store
-# ============================================================
+layout: privacy-app
 app_id: search-query-builder
+app_slug: search-query-builder
 title: "Privacy Policy — Advanced Search Builder"
 last_updated: "20 September 2026"
 description: "Privacy policy for the Advanced Search Builder Chrome Extension."

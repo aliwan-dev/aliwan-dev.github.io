@@ -1,5 +1,7 @@
 ---
-app_id: brick-breaker-evolution
+layout: privacy-app
+app_id: com.aliwan.brick_breaker_evolution
+app_slug: brick-breaker-evolution
 title: "Privacy Policy — Brick Breaker Evolution"
 last_updated: "5 November 2026"
 description: "Privacy policy for Brick Breaker Evolution."

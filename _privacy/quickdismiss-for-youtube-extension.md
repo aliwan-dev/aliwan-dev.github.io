@@ -1,5 +1,7 @@
 ---
-app_id: quickdismiss-for-youtube
+layout: privacy-app
+app_id: quickdismiss-for-youtube-extension
+app_slug: quickdismiss-for-youtube-extension
 title: "Privacy Policy — QuickDismiss for YouTube™"
 last_updated: "19 September 2026"
 description: "Privacy policy for QuickDismiss for YouTube™ Chrome extension."

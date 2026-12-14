@@ -1,5 +1,7 @@
 ---
-app_id: billiards-board
+layout: privacy-app
+app_id: com.aliwan.billiards
+app_slug: billiards-board
 title: "Privacy Policy — Billiards Board"
 last_updated: "07 December 2026"
 description: "Privacy Policy for Billiards Board (8-Ball & 9-Ball offline & 2P Nearby billiards game)."

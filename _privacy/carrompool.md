@@ -1,12 +1,7 @@
 ---
-# ============================================================
-# TEMPLATE Privacy Policy — Salin untuk setiap app baru
-# Simpan sebagai: _privacy/carrom-pool.md
-# app_id HARUS sama dengan id di _data/apps.yml
-# URL halaman ini otomatis: /privacy/carrom-pool/
-# Gunakan URL ini sebagai Privacy Policy URL di Play Store
-# ============================================================
-app_id: carrom-pool
+layout: privacy-app
+app_id: com.aliwan.carrompool
+app_slug: carrompool
 title: "Privacy Policy — Carrom Pool"
 last_updated: "20 October 2026"
 description: "Privacy policy for Carrom Pool game."
