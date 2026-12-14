@@ -1,5 +1,7 @@
 ---
-app_id: sudoku-lite
+layout: privacy-app
+app_id: com.aliwan.sudoku
+app_slug: sudoku-lite
 title: "Privacy Policy for Sudoku: Train Your Mind"
 ---
 

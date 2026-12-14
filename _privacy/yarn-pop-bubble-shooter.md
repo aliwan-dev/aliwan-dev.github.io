@@ -1,10 +1,7 @@
 ---
-# ============================================================
-# Privacy Policy — Yarn Pop: Bubble Shooter
-# File: _privacy/yarn-pop-bubble-shooter.md
-# URL: /privacy/yarn-pop-bubble-shooter/
-# ============================================================
-app_id: yarn-pop-bubble-shooter
+layout: privacy-app
+app_id: com.aliwan.yarn_pop_bubble_shooter
+app_slug: yarn-pop-bubble-shooter
 title: "Privacy Policy — Yarn Pop: Bubble Shooter"
 last_updated: "21 November 2026"
 description: "Privacy policy for Yarn Pop: Bubble Shooter mobile game."

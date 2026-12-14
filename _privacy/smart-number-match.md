@@ -1,5 +1,7 @@
 ---
-app_id: simple-number-match
+layout: privacy-app
+app_id: com.aliwan.numbermatch
+app_slug: smart-number-match
 title: "Privacy Policy for Simple Number Match"
 last_updated: "2026-09-18"
 ---
