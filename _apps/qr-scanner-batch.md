@@ -1,7 +1,7 @@
 ---
 layout: app
 slug: qr-scanner-batch
-privacy_slug: qr-scanner-batch
+privacy_slug: qr-code-scanner
 title: "QR & Barcode Scanner: Batch"
 short_tagline: "Fast, private QR & barcode scanner with smart freeze preview and batch scanning."
 package_id: "com.aliwan.qrcodescanner"

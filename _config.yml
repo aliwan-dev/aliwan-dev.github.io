@@ -46,6 +46,11 @@ defaults:
     values:
       layout: "post"
       post_type: "engineering"
+  - scope:
+      path: ""
+      type: "privacy"
+    values:
+      layout: "privacy-app"
 
 markdown: kramdown
 kramdown:
@@ -59,3 +64,4 @@ exclude:
   - DOCS
   - vendor
   - .github
+  - ___TEMP

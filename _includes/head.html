@@ -5,18 +5,30 @@
 
 {% if page.layout == "privacy-app" %}
   {% assign target_slug = page.app_slug | default: page.slug %}
-  {% assign seo_app = site.apps | where: "privacy_slug", target_slug | first %}
+  {% assign seo_app = nil %}
+  {% if page.app_id and page.app_id != "" %}
+    {% assign seo_app = site.apps | where: "package_id", page.app_id | first %}
+  {% endif %}
+  {% unless seo_app %}
+    {% assign seo_app = site.apps | where: "privacy_slug", target_slug | first %}
+  {% endunless %}
   {% unless seo_app %}
     {% assign seo_app = site.apps | where: "slug", target_slug | first %}
   {% endunless %}
-  {% if seo_app %}
+  {% if page.title and page.title != "" %}
+    {% assign seo_title = page.title | append: " — " | append: site.title %}
+  {% elsif seo_app %}
     {% assign seo_title = "Privacy Policy — " | append: seo_app.title | append: " — " | append: site.title %}
-    {% assign seo_desc = "Privacy policy for " | append: seo_app.title | append: " by " | append: site.title | append: ". " | append: seo_app.data_collection %}
-    {% if seo_app.icon and seo_app.icon != "" %}
-      {% assign seo_image = seo_app.icon %}
-    {% endif %}
   {% else %}
     {% assign seo_title = "Privacy Policy — " | append: site.title %}
+  {% endif %}
+  {% if page.description and page.description != "" %}
+    {% assign seo_desc = page.description %}
+  {% elsif seo_app %}
+    {% assign seo_desc = "Privacy policy for " | append: seo_app.title | append: " by " | append: site.title | append: ". " | append: seo_app.data_collection %}
+  {% endif %}
+  {% if seo_app and seo_app.icon and seo_app.icon != "" %}
+    {% assign seo_image = seo_app.icon %}
   {% endif %}
 {% else %}
   {% if page.title %}

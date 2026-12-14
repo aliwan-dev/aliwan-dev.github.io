@@ -18,7 +18,7 @@
 ## 3. Core Modules & Data Models
 - **Collections**:
   - `_apps/*.md` → `/apps/:name/` (`slug`, `privacy_slug`, `status`, `category`, `package_id`, `play_url`, `highlights`, `permissions`, `third_party_sdks`, `changelog`).
-  - `_privacy/*.md` → `/privacy/:name/` (4-line stubs referencing `layout: privacy-app` and `app_slug`).
+  - `_privacy/*.md` → `/privacy/:name/` (full custom Markdown privacy policies or 4-line stubs using `layout: privacy-app` and `app_id: <package_id>`, preserving all existing Play Store / Chrome Web Store URLs).
   - `_posts/YYYY-MM-DD-*.md` → `/devlog/:title/` (linked via `app_slug`).
 - **SEO & Syndication**: `_includes/head.html`, `sitemap.xml`, `feed.xml`, `robots.txt`, `assets/images/favicon.svg`.
 - **Client-Side Interactivity**: `assets/js/main.js` (catalog filtering with `history.replaceState` URL sync, devlog per-app filtering, mobile navigation drawer).

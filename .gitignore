@@ -8,6 +8,9 @@ _site/
 vendor/
 .bundle/
 
+# Temporary staging folders
+___TEMP/
+
 # OS & editor files
 .DS_Store
 Thumbs.db

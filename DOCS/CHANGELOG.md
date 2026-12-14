@@ -5,6 +5,7 @@ All notable changes to the **Aliwan Dev (`zholab.xyz`)** Jekyll portfolio websit
 ## [Unreleased] - 2026-12-14
 
 ### Added
+- **Full Per-App Privacy Policies (`_privacy/*.md`)**: Migrated all 10 existing Play Store & Chrome Web Store privacy policies (`arrow-run`, `billiards-board`, `brick-breaker-evolution`, `carrompool`, `qr-code-scanner`, `quickdismiss-for-youtube-extension`, `search-query-builder`, `smart-number-match`, `sudoku-lite`, `yarn-pop-bubble-shooter`) with exact URL filenames preserved and `app_id` standardized to Android package IDs (or extension IDs).
 - **New Released App (`_apps/arrow-run.md` & `_privacy/arrow-run.md`)**: Added **Arrow Run: Escape Puzzle** (`com.aliwan.arrowrun`, v1.4.8) scraped from the live Google Play developer page, including icon, screenshots, features, and dedicated privacy policy route (`/privacy/arrow-run/`).
 - **Live Play Store Production Data**: Configured real Play Store developer URL (`id=6957545511828590812`) in `_config.yml` and official AdMob Publisher ID (`pub-5869781908350516`) in `app-ads.txt`.
 - **SVG Brand Favicon**: Added `assets/images/favicon.svg` matching the header brand mark and linked it in `_includes/head.html` with dark `#0b0f14` theme-color metadata.
@@ -13,6 +14,7 @@ All notable changes to the **Aliwan Dev (`zholab.xyz`)** Jekyll portfolio websit
 - **Git & CI/CD Setup**: Initialized Git repository on `main`, added `.gitignore` for Jekyll/Bundler/OS artifacts, and added `.github/workflows/jekyll.yml` to build with Jekyll 4.3 (Ruby 3.3) and deploy to GitHub Pages.
 
 ### Changed
+- **Privacy Layout & Directory (`_layouts/privacy-app.html`, `privacy.md`, `_includes/head.html`)**: Upgraded layout to render full custom Markdown privacy policies directly while retaining auto-generated fallback for 4-line stubs, resolving linked apps by `package_id` (`app_id`), `privacy_slug`, or `slug`. Added "Other Apps & Browser Extensions" section to `/privacy/` and linked `qr-scanner-batch` → `/privacy/qr-code-scanner/` and `yarn-pop` → `/privacy/yarn-pop-bubble-shooter/` while keeping legacy alias stubs intact.
 - **Synced All 7 Published Play Store Apps**: Updated `_apps/carrom-board.md`, `_apps/qr-scanner-batch.md`, `_apps/smart-number-match.md`, `_apps/sudoku-lite.md`, `_apps/brick-breaker-evolution.md`, and `_apps/yarn-pop.md` (promoted from Alpha to Released as **Bubble Shooter: Mosaic Pop**) with verified package IDs, Play Store URLs, versions, release/update dates, descriptions, changelogs, icons, and screenshot URLs.
 - **External Image URL Guard (`_includes/head.html`)**: Ensured external `https://` `og:image` and `twitter:image` URLs are emitted directly without prepending `site.url`.
 - **SEO Metadata (`_includes/head.html`)**: Dynamically resolves app titles and descriptions for `/privacy/<slug>/` pages from `site.apps`, sets `og:type="article"` and `article:published_time` for devlog posts, adds `og:site_name` and Twitter Card tags, and sanitizes meta values with `strip_html` + `normalize_whitespace`.

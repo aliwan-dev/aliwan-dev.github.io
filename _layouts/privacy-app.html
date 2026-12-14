@@ -3,10 +3,21 @@ layout: default
 ---
 
 {% assign target_slug = page.app_slug | default: page.slug %}
-{% assign app = site.apps | where: "privacy_slug", target_slug | first %}
+{% assign app = nil %}
+{% if page.app_id and page.app_id != "" %}
+  {% assign app = site.apps | where: "package_id", page.app_id | first %}
+{% endif %}
+{% unless app %}
+  {% assign app = site.apps | where: "privacy_slug", target_slug | first %}
+{% endunless %}
 {% unless app %}
   {% assign app = site.apps | where: "slug", target_slug | first %}
 {% endunless %}
+
+{% assign body_content = content | strip %}
+{% assign display_title = page.title | default: app.title | default: target_slug %}
+{% assign display_updated = page.last_updated | default: app.privacy_effective_date | default: app.last_updated %}
+{% assign display_pkg = page.app_id | default: app.package_id %}
 
 <section class="section">
   <div class="container prose-container">
@@ -15,10 +26,50 @@ layout: default
       <span>/</span>
       <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>
       <span>/</span>
-      <span>{{ app.title | default: target_slug }}</span>
+      <span>{{ app.title | default: page.title | default: target_slug }}</span>
     </nav>
 
-    {% if app %}
+    {% if body_content != "" %}
+      <div class="app-header" style="margin-bottom: 20px;">
+        {% if app %}
+        <div class="app-icon">
+          {% if app.icon and app.icon != "" %}
+            <img src="{{ app.icon | relative_url }}" alt="{{ app.title }} icon">
+          {% else %}
+            <span>{{ app.icon_fallback }}</span>
+          {% endif %}
+        </div>
+        {% endif %}
+        <div>
+          <h1 style="margin: 0 0 4px;">{{ display_title }}</h1>
+          <p class="app-meta">
+            {% if display_updated and display_updated != "" %}
+              Last Updated: {{ display_updated }}
+            {% endif %}
+            {% if display_pkg and display_pkg != "" %}
+              {% if display_updated and display_updated != "" %} &middot; {% endif %}
+              App ID: <code>{{ display_pkg }}</code>
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="post-body">
+        {{ content }}
+      </div>
+
+      <div class="card-actions" style="margin-top: 28px;">
+        {% if app %}
+          <a href="{{ app.url | relative_url }}" class="btn btn-outline btn-sm">&larr; Back to App Details</a>
+          {% if app.play_url and app.play_url != "" %}
+            <a href="{{ app.play_url }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Google Play Store &#8599;</a>
+          {% endif %}
+        {% else %}
+          <a href="{{ '/privacy/' | relative_url }}" class="btn btn-outline btn-sm">&larr; All Privacy Policies</a>
+        {% endif %}
+      </div>
+
+    {% elsif app %}
       <div class="app-header" style="margin-bottom: 20px;">
         <div class="app-icon">
           {% if app.icon and app.icon != "" %}
@@ -31,8 +82,8 @@ layout: default
           <h1 style="margin: 0 0 4px;">Privacy Policy — {{ app.title }}</h1>
           <p class="app-meta">
             Effective Date: {{ app.privacy_effective_date | default: app.last_updated }}
-            {% if app.package_id and app.package_id != "" %}
-              &middot; Package: <code>{{ app.package_id }}</code>
+            {% if display_pkg and display_pkg != "" %}
+              &middot; App ID: <code>{{ display_pkg }}</code>
             {% endif %}
           </p>
         </div>
@@ -77,14 +128,6 @@ layout: default
         </ul>
       {% else %}
         <p>This app does not integrate third-party advertising, analytics, or tracking SDKs.</p>
-      {% endif %}
-
-      {% assign extra_content = content | strip %}
-      {% if extra_content != "" %}
-      <h2>4. Additional Disclosures</h2>
-      <div class="post-body">
-        {{ content }}
-      </div>
       {% endif %}
 
       <h2>Children's Privacy</h2>

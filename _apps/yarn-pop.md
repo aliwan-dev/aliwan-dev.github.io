@@ -1,7 +1,7 @@
 ---
 layout: app
 slug: yarn-pop
-privacy_slug: yarn-pop
+privacy_slug: yarn-pop-bubble-shooter
 title: "Bubble Shooter: Mosaic Pop"
 short_tagline: "Bubble shooter: bank shots, pachinko pegs & combo pops — play offline!"
 package_id: "com.aliwan.yarn_pop_bubble_shooter"
