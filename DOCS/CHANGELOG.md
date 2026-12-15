@@ -2,6 +2,11 @@
 
 All notable changes to the **Aliwan Dev (`zholab.xyz`)** Jekyll portfolio website are documented in this file.
 
+## [Unreleased] - 2026-12-15
+
+### Changed
+- **Homepage Catalog & Portrait Preview (`_apps/audia-online-radio.md`)**: Set `featured: false` on **Audia: Live AM FM Radio Online** so **Carrom Board: Classic Pool** remains the homepage Featured Release card while Audia displays in the **Our Apps & Games** catalog grid. Switched Audia's `cover_screenshot` from landscape `feature-graphic.png` to portrait `/assets/images/apps/audia-online-radio/ss-01-home.png` to match the portrait `.phone-frame` preview container.
+
 ## [Unreleased] - 2026-12-14
 
 ### Added

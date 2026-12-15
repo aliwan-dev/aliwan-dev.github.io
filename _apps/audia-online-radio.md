@@ -11,7 +11,7 @@ status_label: "Released"
 status_color: "emerald"
 category: "tools"
 genre: "Music & Audio · Radio"
-featured: true
+featured: false
 order: 1
 
 version: "1.4.0"
@@ -28,7 +28,7 @@ github_url: ""
 
 icon: "/assets/images/apps/audia-online-radio/icon.png"
 icon_fallback: "AU"
-cover_screenshot: "/assets/images/apps/audia-online-radio/feature-graphic.png"
+cover_screenshot: "/assets/images/apps/audia-online-radio/ss-01-home.png"
 screenshots:
   - src: "/assets/images/apps/audia-online-radio/ss-01-home.png"
     caption: "50,000+ Live Stations · Zero Ads"
